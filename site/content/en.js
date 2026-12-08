@@ -123,9 +123,140 @@ window.CONTENT.en = {
         },
       ],
     },
-    { id: 'lesson-plan', title: 'A lesson plan (ҚМЖ) in 10 minutes', minutes: 10, status: 'soon' },
-    { id: 'tasks-tests', title: 'Tests, tasks and differentiated materials', minutes: 10, status: 'soon' },
-    { id: 'feedback', title: 'Marking work and giving feedback to students', minutes: 10, status: 'soon' },
+    {
+      id: 'lesson-plan',
+      title: 'A lesson plan (ҚМЖ) in 10 minutes',
+      minutes: 10,
+      status: 'ready',
+      source: 'https://academy.claude.com/tutorials/claude-for-teachers-in-action',
+      body: `
+<p>The more Claude knows about <em>your</em> lesson, the better the plan. The main secret: don’t describe everything in words — <strong>give it your materials</strong>.</p>
+<h3>1. Attach files</h3>
+<p>Click <strong>“+”</strong> (or the paperclip) next to the message box and upload the curriculum page with learning objectives, the textbook section, and your lesson plan template. Claude will read them and build on them instead of guessing.</p>
+<h3>2. Create a Project for your subject</h3>
+<p>A <strong>Project</strong> is a folder in Claude with its own files and instructions. Upload the curriculum, your plan template and one good example plan once — and every new chat in that project already knows them. No need to explain everything again each day.</p>
+<ul>
+  <li>Give files clear names: “Physics Grade 7 curriculum”, “School lesson plan template”.</li>
+  <li>Not sure what to upload? Ask Claude: “What materials would help you plan my lessons better?”</li>
+</ul>
+<h3>3. Ask for a specific format</h3>
+<p>Name the stages, timings and the shape of the result: “table: stage — time — teacher actions — student actions — assessment — resources”. Claude often opens a finished document in a separate panel on the right (an <strong>artifact</strong>), which is easy to edit and download.</p>
+<h3>Always check</h3>
+<ul>
+  <li>The learning objectives match the curriculum — Claude may paraphrase them inaccurately.</li>
+  <li>The timings really fit into 40 minutes.</li>
+  <li>The tasks suit <em>your</em> class. Claude’s plan is a draft; you are the author of the lesson.</li>
+</ul>`,
+      tryIt: {
+        prompt: 'Write a short-term lesson plan for [subject], Grade [grade]. Topic: [topic]. Learning objectives: [paste objectives from the curriculum]. Lesson length: 40 minutes. Use the attached textbook section (if attached). Format as a table: lesson stage — time — teacher actions — student actions — assessment — resources. At the end, suggest one way to differentiate for stronger and for weaker students.',
+        example: '(Physics, Grade 7, “Friction”)\n| Stage | Time | Teacher | Students | Assessment | Resources |\n| Start | 5 min | Asks: “Why do we put sand on icy roads?” | Suggest hypotheses | Verbal feedback | Slide with a photo |\n| Middle | 25 min | Sets up an experiment with a spring scale and a block on different surfaces | Measure friction, fill in a table | Descriptors for the table | Spring scales, blocks |\n| End | 10 min | Sums up, leads reflection | “Two stars and a wish” | Self-assessment | Sticky notes |\n\nDifferentiation: stronger students explain why rolling friction is smaller; weaker students get a table with the first row filled in.',
+      },
+      quiz: [
+        {
+          q: 'What is the fastest way to get a plan that looks like your real lesson?',
+          options: ['Type one word: “lesson plan”', 'Attach the curriculum, the textbook section and your plan template', 'Ask Claude to guess the topic'],
+          answer: 1,
+        },
+        {
+          q: 'What is a Project in Claude for?',
+          options: ['Uploading materials once so you don’t have to explain them again in every chat', 'Letting Claude teach the lesson itself', 'Letting students see your chats'],
+          answer: 0,
+        },
+        {
+          q: 'Claude has written a lesson plan. What should you check first?',
+          options: ['Whether the font looks nice', 'That the objectives match the curriculum and the timings fit 40 minutes', 'Nothing — the plan is ready'],
+          answer: 1,
+        },
+      ],
+    },
+    {
+      id: 'tasks-tests',
+      title: 'Tests, tasks and differentiated materials',
+      minutes: 10,
+      status: 'ready',
+      source: 'https://info.lse.ac.uk/current-students/digital-skills-lab/Assets/documents/Claude-Quickstart-Prompting-Guide-for-Edu-2.pdf',
+      body: `
+<p>Making a test or tasks at three levels is one of the jobs where Claude saves the most time — but only if you tell it <em>what kind</em> of questions you need.</p>
+<h3>Ask for questions of different depth</h3>
+<ul>
+  <li><strong>Recall</strong> — definitions, facts.</li>
+  <li><strong>Apply</strong> — solve a problem, use a rule.</li>
+  <li><strong>Analyse</strong> — compare, explain a cause, find a mistake.</li>
+</ul>
+<p>Ask Claude to <strong>label the level</strong> of each question and to <strong>explain each answer</strong> — this makes the test easier to check and to go over in class.</p>
+<h3>One text — three levels</h3>
+<p>Attach a textbook section and ask: “Rewrite this text at three levels of difficulty, keeping the meaning and the key terms.” The whole class works on the same topic, each student at their own level.</p>
+<h3>You can “take” the test inside Claude</h3>
+<p>Ask: “Make an interactive quiz.” Claude can build it in a separate panel (an artifact) where you click the answers — a handy way to try the test yourself before the lesson.</p>
+<h3>Always check</h3>
+<ul>
+  <li><strong>The answer key.</strong> Claude sometimes marks the wrong answer or writes two correct options. Take the test yourself.</li>
+  <li>Wrong options are plausible but definitely wrong.</li>
+  <li>The tasks match your class’s curriculum.</li>
+</ul>`,
+      tryIt: {
+        prompt: 'On the topic [topic], Grade [grade], write 6 multiple-choice questions (4 options each): 2 “recall”, 2 “apply”, 2 “analyse”. Label the level of each question. After the questions, give an answer key with a one-sentence explanation of why each answer is correct.',
+        example: '(Geography, Grade 8, “The climate of Kazakhstan”)\n1. [Recall] Which climate type dominates in Kazakhstan? A) maritime B) sharply continental C) monsoon D) tropical\n...\n5. [Analyse] Why does Almaty get more precipitation than Karaganda? A) it is closer to the sea B) mountains hold back moist air masses C) it is further south D) it has more rivers\n...\nKey: 1 — B: Kazakhstan is far from the oceans, so temperatures vary a lot. 5 — B: the Trans-Ili Alatau mountains force air to rise and release moisture.',
+      },
+      quiz: [
+        {
+          q: 'Why ask Claude to label the level of each question?',
+          options: ['To make the test longer', 'To see the balance of easy and hard questions and match them to your students', 'It makes no difference'],
+          answer: 1,
+        },
+        {
+          q: 'What must you always check in a test from Claude?',
+          options: ['The answer key — take the test yourself', 'The number of words in each question', 'Nothing, Claude’s tests are always right'],
+          answer: 0,
+        },
+        {
+          q: 'How can the whole class work on one topic at different levels?',
+          options: ['Give stronger students a different textbook', 'Ask Claude to rewrite the section at three levels, keeping the key terms', 'Let weaker students skip the task'],
+          answer: 1,
+        },
+      ],
+    },
+    {
+      id: 'feedback',
+      title: 'Marking work and giving feedback to students',
+      minutes: 10,
+      status: 'ready',
+      body: `
+<p>Claude can help you get through a pile of work faster and write each student a clear comment. But <strong>you give the grade</strong> — Claude is only an assistant.</p>
+<h3>Step 1. Criteria first</h3>
+<p>Give Claude your assessment criteria and descriptors (or ask it to draft them — see the “Assessment criteria” prompt in the library). Without criteria it will judge “by eye” rather than the way you do.</p>
+<h3>Step 2. Remove names</h3>
+<p>Before pasting a piece of work, <strong>delete the student’s name and any personal details</strong>. Label it simply “Work 1”, “Work 2”. Claude needs the text of the work, not the student’s name.</p>
+<h3>Step 3. Ask for feedback, not a grade</h3>
+<p>A good formula is <strong>“two stars and a wish”</strong>: two things that went well and one specific next step. Ask for a friendly, short tone addressed to the student — the way you would say it.</p>
+<h3>Always check</h3>
+<ul>
+  <li>Claude may misread handwriting in a scan or miss a mistake. Look through the work yourself.</li>
+  <li>The comment sounds human and fits this particular student.</li>
+  <li>The decision about the grade always belongs to the teacher.</li>
+</ul>`,
+      tryIt: {
+        prompt: 'Here are the assessment criteria: [paste criteria and descriptors]. Here is a student’s work (no name): [paste the work]. For each criterion, briefly note what is achieved and what is not, pointing to the place in the work. Then write feedback to the student in the “two stars and a wish” format: friendly, addressed to the student, no more than 5 sentences. Do not give a grade.',
+        example: '(Essay, Grade 9, “Should schools have uniforms?”)\nCriterion 1 “Thesis” — achieved: the position is clear in the first paragraph.\nCriterion 2 “Arguments” — partly: two arguments, but the second has no example.\nCriterion 3 “Conclusion” — achieved.\n\n⭐ Your thesis is clear from the first line — the reader knows your position straight away.\n⭐ Your conclusion ties everything together well.\n💡 Add an example to your second argument about the cost of uniforms — for instance, compare prices. That will make the essay more convincing.',
+      },
+      quiz: [
+        {
+          q: 'What should you do with a student’s work before pasting it into Claude?',
+          options: ['Remove the name and personal details', 'Nothing, Claude won’t tell anyone anyway', 'Add their grade from last term'],
+          answer: 0,
+        },
+        {
+          q: 'Why give Claude the assessment criteria first?',
+          options: ['So it checks against your requirements, not “by eye”', 'So the answer is longer', 'Criteria are not needed'],
+          answer: 0,
+        },
+        {
+          q: 'Who gives the final grade?',
+          options: ['Claude', 'The teacher', 'The student'],
+          answer: 1,
+        },
+      ],
+    },
     { id: 'presentations', title: 'Presentations and visuals', minutes: 10, status: 'soon' },
     { id: 'safety', title: 'Safety: personal data and fact-checking', minutes: 7, status: 'soon' },
   ],
