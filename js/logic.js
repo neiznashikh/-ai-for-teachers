@@ -54,7 +54,59 @@
     return errors;
   }
 
-  const AIT = { validateContent, compareLangs };
+  const LANGS = ['ru', 'kk', 'en'];
+  const PROGRESS_KEY = 'ait-progress';
+  const LANG_KEY = 'ait-lang';
+
+  function parseRoute(hash, stepIds) {
+    const parts = String(hash || '').replace(/^#\/?/, '').split('/');
+    const page = parts[0];
+    if (page === 'step' && (stepIds || []).includes(parts[1])) return { page: 'step', id: parts[1] };
+    if (page === 'prompts' || page === 'week') return { page };
+    return { page: 'route' };
+  }
+
+  // Storage may be null or throw (private mode): never let that break the site.
+  function read(storage, key) {
+    try { return storage ? storage.getItem(key) : null; } catch (e) { return null; }
+  }
+  function write(storage, key, value) {
+    try { if (storage) storage.setItem(key, value); } catch (e) { /* ignore */ }
+  }
+
+  function loadProgress(storage) {
+    const raw = read(storage, PROGRESS_KEY);
+    if (raw == null) return [];
+    try {
+      const v = JSON.parse(raw);
+      return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+    } catch (e) { return []; }
+  }
+
+  function toggleStep(storage, id) {
+    const list = loadProgress(storage);
+    const i = list.indexOf(id);
+    if (i >= 0) list.splice(i, 1); else list.push(id);
+    write(storage, PROGRESS_KEY, JSON.stringify(list));
+    return list;
+  }
+
+  function loadLang(storage) {
+    const v = read(storage, LANG_KEY);
+    return LANGS.includes(v) ? v : 'ru';
+  }
+  function saveLang(storage, lang) {
+    if (LANGS.includes(lang)) write(storage, LANG_KEY, lang);
+  }
+
+  function t(content, fallback, key, vars) {
+    const pick = (c) => (c && c.ui && typeof c.ui[key] === 'string' ? c.ui[key] : null);
+    let s = pick(content) ?? pick(fallback) ?? key;
+    for (const [k, v] of Object.entries(vars || {})) s = s.split(`{${k}}`).join(String(v));
+    return s;
+  }
+
+  const AIT = { validateContent, compareLangs, parseRoute, loadProgress, toggleStep, loadLang, saveLang, t, LANGS };
   root.AIT = AIT;
   if (typeof module !== 'undefined' && module.exports) module.exports = AIT;
 })(typeof window !== 'undefined' ? window : globalThis);
