@@ -156,7 +156,14 @@
       quizBlock(step),
       el('button', {
         type: 'button', class: `btn btn-done${done ? ' is-done' : ''}`, 'aria-pressed': String(done),
-        onclick: () => { state.progress = AIT.toggleStep(storage, step.id); render(); },
+        // Update the button in place so quiz answers and the open example stay on screen.
+        onclick: (e) => {
+          state.progress = AIT.toggleStep(storage, step.id, state.progress);
+          const on = state.progress.includes(step.id);
+          e.currentTarget.classList.toggle('is-done', on);
+          e.currentTarget.setAttribute('aria-pressed', String(on));
+          e.currentTarget.textContent = on ? tr('done') : tr('markDone');
+        },
       }, done ? tr('done') : tr('markDone')),
       step.source ? el('p', { class: 'source' }, `${tr('source')}: `, el('a', { href: step.source, target: '_blank', rel: 'noopener' }, step.source)) : null,
       el('nav', { class: 'pager' },
