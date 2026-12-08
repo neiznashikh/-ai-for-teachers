@@ -54,7 +54,7 @@
     return errors;
   }
 
-  const LANGS = ['ru', 'kk', 'en'];
+  const LANGS = ['kk', 'en', 'ru']; // order on the site; first is the default
   const PROGRESS_KEY = 'ait-progress';
   const LANG_KEY = 'ait-lang';
 
@@ -94,7 +94,7 @@
 
   function loadLang(storage) {
     const v = read(storage, LANG_KEY);
-    return LANGS.includes(v) ? v : 'ru';
+    return LANGS.includes(v) ? v : LANGS[0];
   }
   function saveLang(storage, lang) {
     if (LANGS.includes(lang)) write(storage, LANG_KEY, lang);
