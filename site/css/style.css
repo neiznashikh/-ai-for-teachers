@@ -147,3 +147,11 @@ a.route-link:hover { background: var(--card); }
   .brand-tag { display: none; }
   .card { padding: 15px; }
 }
+
+/* ---------- screenshots in lessons ---------- */
+.shot { margin: 18px 0; }
+.shot img {
+  display: block; width: 100%; height: auto; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff; box-shadow: 0 2px 10px rgba(29, 39, 51, .06);
+}
+.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }

@@ -59,8 +59,10 @@ window.CONTENT.en = {
   <li><strong>You are the teacher; Claude is the assistant.</strong> It drafts, you decide.</li>
   <li><strong>Never enter students’ personal data</strong>: names, grades, medical information, addresses.</li>
 </ul>
+<figure class="shot"><a href="img/claude-answer.png" target="_blank" rel="noopener"><img src="img/claude-answer.png" alt="Claude’s answer to a teacher’s prompt" loading="lazy"></a><figcaption>A real answer from Claude. In point 3 it says friction depends on the contact area — in school physics it does not. That is why you check the answers.</figcaption></figure>
 <h3>Where to find Claude</h3>
-<p>Open <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> or install the Claude app on your phone. You can sign in with a Google account. The free plan is enough to get started.</p>`,
+<p>Open <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> or install the Claude app on your phone. You can sign in with a Google account. The free plan is enough to get started.</p>
+<figure class="shot"><a href="img/claude-home.png" target="_blank" rel="noopener"><img src="img/claude-home.png" alt="Claude home screen" loading="lazy"></a><figcaption>Claude’s home screen: the menu on the left, the box for your prompt in the middle. (The interface in the screenshot is in Russian.)</figcaption></figure>`,
       tryIt: {
         prompt: 'Hi! I teach [your subject] to Grade [grade]. Name 5 specific ways you can save me time this week. Keep it short: one sentence per idea.',
         example: '1. I can draft a lesson plan on your topic in a couple of minutes.\n2. I can write 10 quick questions to check understanding at the start of a lesson.\n3. I can make tasks at three levels of difficulty for different students.\n4. I can help you write a polite message to parents.\n5. I can explain a difficult topic in simple words with real-life examples.',
@@ -99,6 +101,7 @@ window.CONTENT.en = {
   <li><strong>T — Task:</strong> exactly what needs to be done.</li>
   <li><strong>F — Format:</strong> what the result should look like (list, table, how many points, how long).</li>
 </ul>
+<figure class="shot"><a href="img/claude-prompt.png" target="_blank" rel="noopener"><img src="img/claude-prompt.png" alt="A prompt in Claude’s message box" loading="lazy"></a><figcaption>A prompt written with the C-T-F formula. Send it with the arrow button on the right or press Enter.</figcaption></figure>
 <h3>A conversation, not a single question</h3>
 <p>The first answer is a draft. Keep the conversation going: <em>“Make it simpler”</em>, <em>“Add 2 harder tasks”</em>, <em>“Translate into Kazakh”</em>. Claude remembers what you discussed in this chat.</p>`,
       tryIt: {
@@ -133,6 +136,7 @@ window.CONTENT.en = {
 <p>The more Claude knows about <em>your</em> lesson, the better the plan. The main secret: don’t describe everything in words — <strong>give it your materials</strong>.</p>
 <h3>1. Attach files</h3>
 <p>Click <strong>“+”</strong> (or the paperclip) next to the message box and upload the curriculum page with learning objectives, the textbook section, and your lesson plan template. Claude will read them and build on them instead of guessing.</p>
+<figure class="shot"><a href="img/claude-attach.png" target="_blank" rel="noopener"><img src="img/claude-attach.png" alt="The attach-file menu" loading="lazy"></a><figcaption>The “+” button → “Upload or add file”: this is how Claude gets your curriculum, textbook section or plan template.</figcaption></figure>
 <h3>2. Create a Project for your subject</h3>
 <p>A <strong>Project</strong> is a folder in Claude with its own files and instructions. Upload the curriculum, your plan template and one good example plan once — and every new chat in that project already knows them. No need to explain everything again each day.</p>
 <ul>
@@ -188,6 +192,7 @@ window.CONTENT.en = {
 <p>Attach a textbook section and ask: “Rewrite this text at three levels of difficulty, keeping the meaning and the key terms.” The whole class works on the same topic, each student at their own level.</p>
 <h3>You can “take” the test inside Claude</h3>
 <p>Ask: “Make an interactive quiz.” Claude can build it in a separate panel (an artifact) where you click the answers — a handy way to try the test yourself before the lesson.</p>
+<figure class="shot"><a href="img/claude-quiz.png" target="_blank" rel="noopener"><img src="img/claude-quiz.png" alt="Interactive quiz in Claude" loading="lazy"></a><figcaption>An interactive quiz right in the chat: the question level is labelled, and after you answer you see “Correct” and an explanation.</figcaption></figure>
 <h3>Always check</h3>
 <ul>
   <li><strong>The answer key.</strong> Claude sometimes marks the wrong answer or writes two correct options. Take the test yourself.</li>
@@ -229,6 +234,7 @@ window.CONTENT.en = {
 <p>Before pasting a piece of work, <strong>delete the student’s name and any personal details</strong>. Label it simply “Work 1”, “Work 2”. Claude needs the text of the work, not the student’s name.</p>
 <h3>Step 3. Ask for feedback, not a grade</h3>
 <p>A good formula is <strong>“two stars and a wish”</strong>: two things that went well and one specific next step. Ask for a friendly, short tone addressed to the student — the way you would say it.</p>
+<figure class="shot"><a href="img/claude-feedback.png" target="_blank" rel="noopener"><img src="img/claude-feedback.png" alt="Feedback from Claude" loading="lazy"></a><figcaption>Claude checked the answer against the criteria and wrote “two stars and a wish” feedback. It gave no grade — that is the teacher’s decision.</figcaption></figure>
 <h3>Always check</h3>
 <ul>
   <li>Claude may misread handwriting in a scan or miss a mistake. Look through the work yourself.</li>

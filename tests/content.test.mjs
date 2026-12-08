@@ -48,3 +48,16 @@ for (const lang of ['kk', 'en']) {
     eq(AIT.compareLangs(CONTENT.ru, CONTENT[lang]), []);
   });
 }
+
+test('every screenshot used in lessons exists', async () => {
+  const { existsSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const site = fileURLToPath(new URL('../site/', import.meta.url));
+  for (const lang of Object.keys(CONTENT)) {
+    for (const s of CONTENT[lang].steps) {
+      for (const m of String(s.body || '').matchAll(/src="([^"]+)"/g)) {
+        assert.ok(existsSync(site + m[1].split('?')[0]), `${lang}/${s.id}: missing ${m[1]}`);
+      }
+    }
+  }
+});
