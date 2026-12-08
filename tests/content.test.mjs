@@ -4,9 +4,10 @@ import { loadAll } from './helpers.mjs';
 
 const { AIT, CONTENT } = loadAll();
 const clone = (o) => JSON.parse(JSON.stringify(o));
+const eq = (a, b) => assert.deepEqual(clone(a), b);
 
 test('ru content is valid', () => {
-  assert.deepEqual(AIT.validateContent(CONTENT.ru), []);
+  eq(AIT.validateContent(CONTENT.ru), []);
 });
 
 test('ready step without quiz is an error', () => {
@@ -33,7 +34,7 @@ test('duplicate step or prompt id is an error', () => {
 });
 
 test('compareLangs detects differences', () => {
-  assert.deepEqual(AIT.compareLangs(CONTENT.ru, CONTENT.ru), []);
+  eq(AIT.compareLangs(CONTENT.ru, CONTENT.ru), []);
   const c = clone(CONTENT.ru);
   c.steps.pop();
   delete c.ui[Object.keys(c.ui)[0]];
@@ -43,7 +44,7 @@ test('compareLangs detects differences', () => {
 for (const lang of ['kk', 'en']) {
   test(`${lang} content is valid and matches ru`, (t) => {
     if (!CONTENT[lang]) return t.skip(`${lang} not written yet`);
-    assert.deepEqual(AIT.validateContent(CONTENT[lang]), []);
-    assert.deepEqual(AIT.compareLangs(CONTENT.ru, CONTENT[lang]), []);
+    eq(AIT.validateContent(CONTENT[lang]), []);
+    eq(AIT.compareLangs(CONTENT.ru, CONTENT[lang]), []);
   });
 }
