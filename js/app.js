@@ -227,6 +227,42 @@
     });
   }
 
+  // ---------- course announcement (closable window) ----------
+  let announceEl = null;
+  function closeAnnounce() {
+    const a = C().announce;
+    if (a) AIT.dismissAnnounce(storage, a.id);
+    if (announceEl) { announceEl.remove(); announceEl = null; }
+    document.removeEventListener('keydown', onAnnounceKey);
+    renderReopen();
+  }
+  function onAnnounceKey(e) { if (e.key === 'Escape') closeAnnounce(); }
+  function openAnnounce() {
+    const a = C().announce;
+    if (!a) return;
+    if (announceEl) announceEl.remove();
+    const closeBtn = el('button', { type: 'button', class: 'announce-close', 'aria-label': a.close, onclick: closeAnnounce }, '✕');
+    const box = el('div', { class: 'announce-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'announce-title' },
+      closeBtn,
+      el('p', { class: 'eyebrow' }, a.label),
+      el('h2', { id: 'announce-title', class: 'announce-title' }, a.title),
+      el('p', { class: 'announce-sub' }, a.subtitle),
+      el('ul', { class: 'announce-list' }, a.items.map((it) => el('li', {}, it))),
+      a.ctaUrl ? el('a', { class: 'btn btn-primary announce-cta', href: a.ctaUrl, target: '_blank', rel: 'noopener' }, a.cta) : null);
+    announceEl = el('div', { class: 'announce', onclick: (e) => { if (e.target === announceEl) closeAnnounce(); } }, box);
+    document.body.append(announceEl);
+    document.addEventListener('keydown', onAnnounceKey);
+    closeBtn.focus();
+    renderReopen();
+  }
+  function renderReopen() {
+    const b = document.getElementById('reopen-announce');
+    const a = C().announce;
+    if (!b) return;
+    b.hidden = !a || !!announceEl;
+    if (a) b.textContent = `🎓 ${a.reopen}`;
+  }
+
   let lastHash = null;
   function render() {
     const route = AIT.parseRoute(location.hash, C().steps.map((s) => s.id));
@@ -248,7 +284,11 @@
     AIT.saveLang(storage, state.lang);
     state.category = null;
     render();
+    if (announceEl) openAnnounce();
   }));
+  document.getElementById('reopen-announce').addEventListener('click', openAnnounce);
   window.addEventListener('hashchange', render);
   render();
+  const ann = C().announce;
+  if (ann && !AIT.isAnnounceDismissed(storage, ann.id)) openAnnounce(); else renderReopen();
 })();
