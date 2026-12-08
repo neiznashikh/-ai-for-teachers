@@ -260,7 +260,7 @@
     const a = C().announce;
     if (!b) return;
     b.hidden = !a || !!announceEl;
-    if (a) b.textContent = `🎓 ${a.reopen}`;
+    if (a) b.textContent = a.reopen;
   }
 
   let lastHash = null;
