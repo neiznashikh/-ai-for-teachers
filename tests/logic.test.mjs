@@ -69,3 +69,13 @@ test('t: falls back to ru, then to key', () => {
   assert.equal(AIT.t(kk, ru, 'zzz'), 'zzz');
   assert.equal(AIT.t(undefined, ru, 'a'), 'А');
 });
+
+test('announcement: dismissed per id, safe without storage', () => {
+  const st = memoryStorage();
+  assert.equal(AIT.isAnnounceDismissed(st, 'a1'), false);
+  AIT.dismissAnnounce(st, 'a1');
+  assert.equal(AIT.isAnnounceDismissed(st, 'a1'), true);
+  assert.equal(AIT.isAnnounceDismissed(st, 'a2'), false);
+  assert.equal(AIT.isAnnounceDismissed(null, 'a1'), false);
+  AIT.dismissAnnounce(null, 'a1');
+});

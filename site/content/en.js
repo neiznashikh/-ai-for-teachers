@@ -36,6 +36,21 @@ window.CONTENT.en = {
     footer: 'Made by the school AI coordinator. Learn at your own pace.',
   },
 
+  announce: {
+    id: 'kosh-bol-rutina-1',
+    label: 'New course',
+    title: '“Қош бол, Рутина!” (Goodbye, Routine!)',
+    subtitle: 'A 4-hour course: build an AI agent that takes over a teacher’s routine work.',
+    items: [
+      '🏫 For teachers of “Элиталық қазақ мектебі Zaman”',
+      '👥 Group of no more than 10 people',
+      '📍 Sign-up this week in room 303В',
+      '💻 Required: a Claude subscription and a laptop',
+    ],
+    close: 'Close',
+    reopen: 'Course “Қош бол, Рутина!”',
+  },
+
   steps: [
     {
       id: 'what-is-ai',

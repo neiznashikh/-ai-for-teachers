@@ -61,3 +61,12 @@ test('every screenshot used in lessons exists', async () => {
     }
   }
 });
+
+test('announcement is the same in every language', () => {
+  const ids = Object.values(CONTENT).map((c) => c.announce && c.announce.id);
+  assert.ok(ids[0], 'ru has an announcement');
+  assert.ok(ids.every((x) => x === ids[0]), `ids differ: ${ids}`);
+  for (const c of Object.values(CONTENT)) {
+    assert.ok(c.announce.title && Array.isArray(c.announce.items) && c.announce.items.length >= 3);
+  }
+});

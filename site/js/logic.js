@@ -107,7 +107,16 @@
     return s;
   }
 
-  const AIT = { validateContent, compareLangs, parseRoute, loadProgress, toggleStep, loadLang, saveLang, t, LANGS };
+  const ANNOUNCE_KEY = 'ait-announce-closed';
+  function isAnnounceDismissed(storage, id) {
+    return read(storage, ANNOUNCE_KEY) === id;
+  }
+  function dismissAnnounce(storage, id) {
+    write(storage, ANNOUNCE_KEY, id);
+  }
+
+  const AIT = { validateContent, compareLangs, parseRoute, loadProgress, toggleStep, loadLang, saveLang, t, LANGS,
+    isAnnounceDismissed, dismissAnnounce };
   root.AIT = AIT;
   if (typeof module !== 'undefined' && module.exports) module.exports = AIT;
 })(typeof window !== 'undefined' ? window : globalThis);
