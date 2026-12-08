@@ -83,8 +83,9 @@
     } catch (e) { return []; }
   }
 
-  function toggleStep(storage, id) {
-    const list = loadProgress(storage);
+  // `current` is the list the page already holds; storage is only a copy of it.
+  function toggleStep(storage, id, current) {
+    const list = Array.isArray(current) ? current.slice() : loadProgress(storage);
     const i = list.indexOf(id);
     if (i >= 0) list.splice(i, 1); else list.push(id);
     write(storage, PROGRESS_KEY, JSON.stringify(list));

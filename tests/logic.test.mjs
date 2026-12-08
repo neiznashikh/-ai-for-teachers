@@ -40,6 +40,14 @@ test('progress: broken or missing storage is safe', () => {
   AIT.saveLang(throwing, 'kk');
 });
 
+test('progress: without storage, toggling works on the current list', () => {
+  let list = AIT.toggleStep(null, 'a', []);
+  list = AIT.toggleStep(null, 'b', list);
+  eq(list, ['a', 'b']);
+  list = AIT.toggleStep(null, 'b', list);
+  eq(list, ['a']);
+});
+
 test('language: load/save with validation', () => {
   const st = memoryStorage();
   assert.equal(AIT.loadLang(st), 'ru');

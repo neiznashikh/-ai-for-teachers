@@ -9,7 +9,7 @@ window.CONTENT.kk = {
     navPrompts: 'Промпттар',
     navWeek: 'Апта тапсырмасы',
     routeIntro: 'Қадамдарды ретімен өтіңіз. Әр қадам — 5–10 минут: қысқа түсіндірме, Claude-пен тәжірибе және өзін-өзі тексеру.',
-    progress: '{total} қадамның {done} өтілді',
+    progress: 'Өтілді: {done} / {total}',
     minutes: '{n} мин',
     soon: 'жақында',
     stepLabel: '{n}-қадам',
