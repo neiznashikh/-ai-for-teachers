@@ -36,7 +36,7 @@ test('progress: broken or missing storage is safe', () => {
   const throwing = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } };
   eq(AIT.loadProgress(throwing), []);
   eq(AIT.toggleStep(throwing, 's1'), ['s1']);
-  assert.equal(AIT.loadLang(throwing), 'ru');
+  assert.equal(AIT.loadLang(throwing), 'kk');
   AIT.saveLang(throwing, 'kk');
 });
 
@@ -48,13 +48,17 @@ test('progress: without storage, toggling works on the current list', () => {
   eq(list, ['a']);
 });
 
+test('language: default is kk, order is kk, en, ru', () => {
+  assert.deepEqual([...AIT.LANGS], ['kk', 'en', 'ru']);
+});
+
 test('language: load/save with validation', () => {
   const st = memoryStorage();
-  assert.equal(AIT.loadLang(st), 'ru');
+  assert.equal(AIT.loadLang(st), 'kk');
   AIT.saveLang(st, 'kk');
   assert.equal(AIT.loadLang(st), 'kk');
-  assert.equal(AIT.loadLang(memoryStorage({ 'ait-lang': 'de' })), 'ru');
-  assert.equal(AIT.loadLang(null), 'ru');
+  assert.equal(AIT.loadLang(memoryStorage({ 'ait-lang': 'de' })), 'kk');
+  assert.equal(AIT.loadLang(null), 'kk');
 });
 
 test('t: falls back to ru, then to key', () => {

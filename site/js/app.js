@@ -12,7 +12,7 @@
     progress: AIT.loadProgress(storage),
     category: null,
   };
-  if (!ALL[state.lang]) state.lang = 'ru';
+  if (!ALL[state.lang]) state.lang = ALL.kk ? 'kk' : 'ru';
 
   const app = document.getElementById('app');
   const C = () => ALL[state.lang] || ALL.ru;
@@ -211,7 +211,7 @@
 
   // ---------- frame ----------
   function renderChrome(page) {
-    document.documentElement.lang = state.lang === 'kk' ? 'kk' : state.lang;
+    document.documentElement.lang = state.lang;
     document.title = tr('siteTitle');
     document.querySelectorAll('[data-ui]').forEach((n) => { n.textContent = tr(n.dataset.ui); });
     document.querySelectorAll('[data-lang]').forEach((b) => {
