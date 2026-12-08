@@ -70,3 +70,12 @@ test('announcement is the same in every language', () => {
     assert.ok(c.announce.title && Array.isArray(c.announce.items) && c.announce.items.length >= 3);
   }
 });
+
+test('announcement lists what AI solves and what teachers get, same size in every language', () => {
+  const sizes = Object.values(CONTENT).map((c) => {
+    const a = c.announce;
+    assert.ok(a.solvesTitle && a.resultTitle, 'titles present');
+    return `${a.solves.length}/${a.result.length}`;
+  });
+  assert.ok(sizes.every((x) => x === sizes[0]) && sizes[0] === '5/4', `sizes: ${sizes}`);
+});
