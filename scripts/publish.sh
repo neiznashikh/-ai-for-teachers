@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Publishes site/ to GitHub Pages (branch gh-pages).
+# Bumps ?v=N in index.html so browsers load fresh files right away.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+node --test tests/ >/dev/null || { echo "tests failed, not publishing"; exit 1; }
+v=$(date +%Y%m%d%H%M)
+sed -i -E "s/\?v=[0-9]+\"/?v=${v}\"/g" site/index.html
+git add site/index.html
+git commit -qm "publish: site version ${v}" || true
+git branch -D gh-pages -q 2>/dev/null || true
+git subtree split --prefix site -b gh-pages >/dev/null
+git push -q origin main
+git push -q --force origin gh-pages
+echo "published version ${v}"
