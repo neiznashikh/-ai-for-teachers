@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ для учителя</title>
+  <meta name="description" content="Путеводитель по Claude для учителей: короткие шаги, готовые запросы, практика.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#/route">
+        <span class="brand-mark" aria-hidden="true">🧭</span>
+        <span>
+          <span class="brand-title" data-ui="siteTitle"></span>
+          <span class="brand-tag" data-ui="siteTagline"></span>
+        </span>
+      </a>
+      <div class="langs" role="group" aria-label="Язык / Тіл / Language">
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+    <nav class="wrap nav">
+      <a href="#/route" data-page="route" data-ui="navRoute"></a>
+      <a href="#/prompts" data-page="prompts" data-ui="navPrompts"></a>
+      <a href="#/week" data-page="week" data-ui="navWeek"></a>
+    </nav>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <footer class="wrap foot" data-ui="footer"></footer>
+
+  <script src="js/logic.js"></script>
+  <script src="content/ru.js"></script>
+  <script src="content/kk.js"></script>
+  <script src="content/en.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
