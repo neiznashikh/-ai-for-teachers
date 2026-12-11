@@ -14,6 +14,12 @@ test('parseRoute: known pages and steps', () => {
   eq(AIT.parseRoute('#/route', ids), { page: 'route' });
 });
 
+test('parseRoute: google course pages', () => {
+  eq(AIT.parseRoute('#/google', ids), { page: 'google', mod: null, id: null });
+  eq(AIT.parseRoute('#/google/gemini', ids), { page: 'google', mod: 'gemini', id: null });
+  eq(AIT.parseRoute('#/google/l1/test', ids), { page: 'google', mod: 'l1', id: 'test' });
+});
+
 test('parseRoute: unknown falls back to route', () => {
   eq(AIT.parseRoute('#/step/xyz', ids), { page: 'route' });
   eq(AIT.parseRoute('', ids), { page: 'route' });

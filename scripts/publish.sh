@@ -3,7 +3,8 @@
 # Bumps ?v=N in index.html so browsers load fresh files right away.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-node --test tests/ >/dev/null || { echo "tests failed, not publishing"; exit 1; }
+if [ -f private/google-course.mjs ]; then node scripts/course.mjs build; fi
+node --test tests/*.mjs >/dev/null || { echo "tests failed, not publishing"; exit 1; }
 v=$(date +%Y%m%d%H%M)
 sed -i -E "s/\?v=[0-9]+\"/?v=${v}\"/g" site/index.html
 git add site/index.html

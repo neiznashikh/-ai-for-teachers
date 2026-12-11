@@ -63,6 +63,7 @@
     const page = parts[0];
     if (page === 'step' && (stepIds || []).includes(parts[1])) return { page: 'step', id: parts[1] };
     if (page === 'prompts' || page === 'week') return { page };
+    if (page === 'google') return { page: 'google', mod: parts[1] || null, id: parts[2] || null };
     return { page: 'route' };
   }
 
