@@ -8,6 +8,7 @@ node --test tests/*.mjs >/dev/null || { echo "tests failed, not publishing"; exi
 v=$(date +%Y%m%d%H%M)
 sed -i -E "s/\?v=[0-9]+\"/?v=${v}\"/g" site/index.html
 git add site/index.html
+if [ -f site/content/google.locked.js ]; then git add site/content/google.locked.js; fi
 git commit -qm "publish: site version ${v}" || true
 git branch -D gh-pages -q 2>/dev/null || true
 git subtree split --prefix site -b gh-pages >/dev/null

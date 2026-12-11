@@ -217,3 +217,5 @@ a.route-link:hover { background: var(--card); }
 .nav a[data-page="google"]::before { content: "🎓 "; }
 .lesson th, .lesson td { overflow-wrap: normal; word-break: normal; hyphens: auto; }
 .lesson tr > th:first-child { white-space: nowrap; }
+/* wide tables scroll inside themselves on phones instead of stretching the page */
+@media (max-width: 480px) { .lesson table { display: block; overflow-x: auto; } }

@@ -70,7 +70,7 @@ window.CONTENT.en = {
     subtitle: 'A 4-hour course: build an AI agent that takes over a teacher’s routine work.',
     items: [
       'For teachers of “Элиталық қазақ мектебі Zaman”',
-      'Mon 14 and Thu 17 December, 14:30–16:30 — two 2-hour sessions',
+      'Mon 14 and Tue 15 December, 14:30–16:30 — two 2-hour sessions',
       'Group of no more than 10 people',
       'Sign up this week: use the button below or come to room 303В',
       'Required: a Claude subscription and a laptop',
