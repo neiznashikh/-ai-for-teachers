@@ -64,6 +64,8 @@ window.CONTENT.en = {
   announce: {
     id: 'kosh-bol-rutina-1',
     cta: 'Sign up for the course',
+    materials: 'Course materials',
+    materialsUrl: 'kosh-bol-rutina/',
     ctaUrl: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oHDdKZOqME66PWyT7OU01JKaqgcggfJFohJTFnleu6xURU9GMzFIR005VzFISVZVWDU4MlZOVVdPUy4u',
     label: 'New course',
     title: '“Қош бол, Рутина!” (Goodbye, Routine!)',
