@@ -35,6 +35,7 @@ window.CONTENT.kk = {
     weekLabel: 'Апта тапсырмасы',
     footer: 'Мектептің ЖИ-үйлестірушісінің сайты. Өз қарқыныңызбен оқыңыз.',
     navGoogle: 'Google сертификаттары',
+    navKosh: '🎒 Қош бол, Рутина!',
     gEyebrow: 'Жабық курс',
     gLockLead: 'Мұғалімдерге арналған үш тегін Google сертификатына дайындық: Gemini Certified Educator, Google Certified Educator Level 1 және Level 2. Бөлім тек курс қатысушыларына ашық.',
     gLockTitle: 'Кіру коды',

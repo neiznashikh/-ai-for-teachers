@@ -35,6 +35,7 @@ window.CONTENT.en = {
     weekLabel: 'Task of the week',
     footer: 'Made by the school AI coordinator. Learn at your own pace.',
     navGoogle: 'Google certificates',
+    navKosh: '🎒 Қош бол, Рутина!',
     gEyebrow: 'Members-only course',
     gLockLead: 'Preparation for three free Google certificates for teachers: Gemini Certified Educator, Google Certified Educator Level 1 and Level 2. This section is open to course members only.',
     gLockTitle: 'Enter your access code',

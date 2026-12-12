@@ -35,6 +35,7 @@ window.CONTENT.ru = {
     weekLabel: 'Задание недели',
     footer: 'Сайт ИИ-координатора школы. Учитесь в своём темпе.',
     navGoogle: 'Сертификаты Google',
+    navKosh: '🎒 Қош бол, Рутина!',
     gEyebrow: 'Закрытый курс',
     gLockLead: 'Подготовка к трём бесплатным сертификатам Google для учителей: Gemini Certified Educator, Google Certified Educator Level 1 и Level 2. Раздел открыт только участникам курса.',
     gLockTitle: 'Вход по коду доступа',
