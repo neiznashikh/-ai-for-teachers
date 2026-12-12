@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Қош бол, Рутина! — курс для учителей</title>
+<style>
+:root { --ink:#1d2433; --muted:#5b6476; --line:#e3e6ec; --bg:#f7f5f0; --card:#fff; --acc:#1f6f5c; --acc2:#e8f3ef; --warn:#fff4e0; --warnb:#e0a030; }
+* { box-sizing: border-box; }
+body { margin:0; font: 18px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+header { background: var(--acc); color:#fff; padding: 28px 20px 34px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+header .wrap { padding: 0; }
+.top { display:flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.langs button { font: 600 15px inherit; font-family: inherit; border: 2px solid #fff; background: transparent; color:#fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; margin-left: 6px; }
+.langs button.on { background:#fff; color: var(--acc); }
+h1 { font-size: 46px; line-height: 1.1; margin: 22px 0 8px; }
+header p.lead { font-size: 21px; margin: 0 0 14px; max-width: 720px; }
+.meta { display:flex; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.meta span { background: rgba(255,255,255,.16); padding: 5px 12px; border-radius: 8px; }
+nav.toc { background:#fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+nav.toc .wrap { display:flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+nav.toc a { white-space: nowrap; font-size: 15px; color: var(--ink); text-decoration: none; padding: 6px 12px; border-radius: 8px; background: var(--bg); }
+nav.toc a:hover { background: var(--acc2); }
+.progress { font-size: 14px; color: var(--muted); padding: 8px 0 0; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+.bar i { display:block; height:100%; width:0; background: var(--acc); transition: width .3s; }
+main { padding: 26px 0 60px; }
+.day { font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); margin: 44px 0 6px; }
+section.step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin: 16px 0; scroll-margin-top: 70px; }
+section.step.done { border-color: var(--acc); box-shadow: inset 6px 0 0 var(--acc); }
+.shead { display:flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.num { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--acc2); color: var(--acc); font-weight: 800; display:grid; place-items:center; font-size: 18px; }
+h2 { margin: 0; font-size: 26px; flex: 1; }
+.time { font-size: 14px; color: var(--muted); }
+h3 { font-size: 18px; margin: 18px 0 6px; }
+ol, ul { padding-left: 24px; margin: 6px 0; }
+li { margin: 4px 0; }
+.why { color: var(--muted); margin: 8px 0 0; }
+.prompt { position: relative; background: #f1f4f2; border: 1px dashed #9cbcb1; border-radius: 12px; padding: 14px 16px 14px; margin: 10px 0; white-space: pre-wrap; font-size: 16px; }
+.prompt .copy { position:absolute; top: 8px; right: 8px; font: 600 14px inherit; font-family: inherit; background: var(--acc); color:#fff; border:0; border-radius: 8px; padding: 6px 12px; cursor:pointer; }
+.prompt .copy.ok { background:#3c8f3c; }
+.prompt .tag { display:block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.prompt .txt { display:block; padding-right: 110px; }
+.note { background: var(--warn); border-left: 5px solid var(--warnb); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+.ok-box { background: var(--acc2); border-left: 5px solid var(--acc); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+label.check { display:flex; gap: 10px; align-items: center; margin-top: 16px; font-weight: 600; cursor: pointer; user-select: none; }
+label.check input { width: 22px; height: 22px; accent-color: var(--acc); }
+code, .k { font-family: Consolas, "Courier New", monospace; background: #eef0f3; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+.tree { font-family: Consolas, "Courier New", monospace; background:#1d2433; color:#e8ecf3; border-radius: 12px; padding: 14px 18px; font-size: 15px; white-space: pre; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; margin: 8px 0; }
+td, th { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg); }
+footer { text-align:center; color: var(--muted); font-size: 14px; padding: 30px 20px 50px; }
+[data-l] { display: none !important; }
+body.ru [data-l="ru"], body.kk [data-l="kk"] { display: revert !important; }
+body.ru .prompt .txt[data-l="ru"], body.kk .prompt .txt[data-l="kk"] { display: block !important; }
+@media (max-width: 640px) { h1 { font-size: 34px; } body { font-size: 17px; } section.step { padding: 18px 16px; } .prompt .txt { padding-right: 0; padding-top: 30px; } }
+@media print { nav.toc, .copy, .langs { display:none; } section.step { break-inside: avoid; } }
+</style>
+</head>
+<body class="ru">
+
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand"><span data-l="ru">Курс для учителей · Zaman</span><span data-l="kk">Мұғалімдерге арналған курс · Zaman</span></div>
+    <div class="langs"><button data-set="ru">Русский</button><button data-set="kk">Қазақша</button></div>
+  </div>
+  <h1>Қош бол, Рутина!</h1>
+  <p class="lead" data-l="ru">Собираем своего ИИ-агента в Cursor, который делает слайды, рабочие листы, СОР и СОЧ, ҚМЖ, заполняет BilimClass и проверяет работы. По вашим учебникам и вашим любимым сайтам.</p>
+  <p class="lead" data-l="kk">Cursor ішінде өз ЖИ-агентімізді жинаймыз: ол слайд, жұмыс парағы, БЖБ мен ТЖБ, ҚМЖ жасайды, BilimClass-ты толтырады және жұмыстарды тексереді. Сіздің оқулықтарыңыз бен сүйікті сайттарыңыз бойынша.</p>
+  <div class="meta">
+    <span data-l="ru">Пн 14.12 и вт 15.12 · 14:30–16:30</span><span data-l="kk">Дс 14.12 және Сс 15.12 · 14:30–16:30</span>
+    <span data-l="ru">Нужно: ноутбук, подписка Claude, 1–2 своих учебника в PDF</span><span data-l="kk">Қажет: ноутбук, Claude жазылымы, 1–2 оқулық PDF түрінде</span>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="wrap" id="toc"></div>
+  <div class="wrap progress"><span data-l="ru">Пройдено шагов:</span><span data-l="kk">Орындалған қадамдар:</span> <b id="pcount">0</b> / <b id="ptotal">0</b><div class="bar"><i id="pbar"></i></div></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= DAY 1 ================= -->
+<div class="day"><span data-l="ru">День 1 · понедельник 14.12</span><span data-l="kk">1-күн · дүйсенбі 14.12</span></div>
+
+<section class="step" id="s0">
+  <div class="shead"><span class="num">0</span>
+    <h2><span data-l="ru">Агент в работе: показ</span><span data-l="kk">Агент жұмыста: көрсетілім</span></h2>
+    <span class="time">15 <span data-l="ru">мин</span><span data-l="kk">мин</span></span></div>
+  <div data-l="ru">
+    <p>Ведущий показывает своего агента: как одна просьба превращается в готовый урок, лист, контрольную, книгу задач, проверенные работы.</p>
+    <h3>Чат и агент: в чём разница</h3>
+    <ul>
+      <li><b>Чат</b> — это разговор. Вы копируете ответ и сами раскладываете файлы.</li>
+      <li><b>Агент</b> — помощник, который работает в <b>вашей папке на компьютере</b>: читает ваши учебники, сам создаёт файлы, помнит ваши правила и умеет пользоваться браузером.</li>
+    </ul>
+    <p class="why">Сравнение: чат — это консультант по телефону, агент — ассистент, который сидит за соседним столом и видит ваши папки.</p>
+  </div>
+  <div data-l="kk">
+    <p>Жүргізуші өз агентін көрсетеді: бір өтініштен дайын сабақ, жұмыс парағы, бақылау жұмысы, есептер кітабы, тексерілген жұмыстар қалай шығады.</p>
+    <h3>Чат пен агенттің айырмасы</h3>
+    <ul>
+      <li><b>Чат</b> — әңгіме. Жауапты көшіріп, файлдарды өзіңіз орналастырасыз.</li>
+      <li><b>Агент</b> — <b>компьютердегі өз қалтаңызда</b> жұмыс істейтін көмекші: оқулықтарыңызды оқиды, файлдарды өзі жасайды, ережелеріңізді есте сақтайды, браузерді пайдалана алады.</li>
+    </ul>
+    <p class="why">Салыстыру: чат — телефондағы кеңесші, агент — көрші үстелде отырып, қалталарыңызды көріп тұрған көмекші.</p>
+  </div>
+  <label class="check"><input type="checkbox"><span data-l="ru">Посмотрел(а)</span><span data-l="kk">Көрдім</span></label>
+</section>
+
+<section class="step" id="s1">
+  <div class="shead"><span class="num">1</span>
+    <h2><span data-l="ru">Устанавливаем Cursor и открываем Claude</span><span data-l="kk">Cursor орнатып, Claude-ты ашамыз</span></h2>
+    <span class="time">25 мин</span></div>
+  <div data-l="ru">
+    <ol>
+      <li>Откройте <b>cursor.com</b> → <b>Download</b> → установите программу (Windows или Mac) и запустите.</li>
+      <li>Слева нажмите значок <b>Extensions</b> (четыре квадратика) или <span class="k">Ctrl+Shift+X</span> (Mac: <span class="k">Cmd+Shift+X</span>).</li>
+      <li>В поиске напишите <b>Claude Code</b>. Выберите расширение от <b>Anthropic</b> → <b>Install</b>.</li>
+      <li>Откройте Claude: значок Claude (оранжевая звёздочка) вверху справа или слева на панели.</li>
+      <li>Нажмите вход и войдите <b>своим аккаунтом Claude</b> (тем, где подписка Pro или Max).</li>
+      <li>На Рабочем столе создайте папку <b>Мой агент</b>. В Cursor: <b>File → Open Folder</b> → выберите эту папку.</li>
+      <li>Напишите Claude первое сообщение (ниже) и проверьте, что он отвечает.</li>
+    </ol>
+    <div class="note"><b>Windows:</b> если Claude попросит установить <b>Git</b>, скачайте его с git-scm.com и установите с настройками по умолчанию, потом перезапустите Cursor.</div>
+  </div>
+  <div data-l="kk">
+    <ol>
+      <li><b>cursor.com</b> → <b>Download</b> → бағдарламаны орнатып (Windows не Mac), іске қосыңыз.</li>
+      <li>Сол жақтағы <b>Extensions</b> белгісін (төрт шаршы) басыңыз немесе <span class="k">Ctrl+Shift+X</span> (Mac: <span class="k">Cmd+Shift+X</span>).</li>
+      <li>Іздеуге <b>Claude Code</b> деп жазыңыз. <b>Anthropic</b> шығарған кеңейтуді таңдап → <b>Install</b>.</li>
+      <li>Claude-ты ашыңыз: жоғарғы оң жақтағы немесе сол жақ панельдегі Claude белгісі (қызғылт сары жұлдызша).</li>
+      <li>Кіруді басып, <b>өз Claude аккаунтыңызбен</b> кіріңіз (Pro не Max жазылымы бар).</li>
+      <li>Жұмыс үстелінде <b>Менің агентім</b> деген қалта ашыңыз. Cursor-да: <b>File → Open Folder</b> → осы қалтаны таңдаңыз.</li>
+      <li>Claude-қа алғашқы хабарды жазыңыз (төменде) және жауап беретінін тексеріңіз.</li>
+    </ol>
+    <div class="note"><b>Windows:</b> егер Claude <b>Git</b> орнатуды сұраса, git-scm.com сайтынан жүктеп, әдепкі баптаулармен орнатыңыз, сосын Cursor-ды қайта іске қосыңыз.</div>
+  </div>
+  <div class="prompt"><span class="tag">Prompt</span><span class="txt" data-l="ru">Привет! Я учитель. Отвечай мне по-русски, простыми словами. Скажи, в какой папке ты сейчас работаешь и что ты умеешь делать с файлами в ней.</span><span class="txt" data-l="kk">Сәлем! Мен мұғаліммін. Маған қазақша, қарапайым сөздермен жауап бер. Қазір қай қалтада жұмыс істеп тұрғаныңды және ондағы файлдармен не істей алатыныңды айт.</span><button class="copy"></button></div>
+  <h3><span data-l="ru">Для шагов с BilimClass и Google Диском (можно в перерыве)</span><span data-l="kk">BilimClass пен Google Диск қадамдары үшін (үзілісте жасауға болады)</span></h3>
+  <ul data-l="ru">
+    <li>Установите в Chrome расширение <b>Claude</b> (Chrome Web Store → «Claude» от Anthropic) и войдите тем же аккаунтом. Потом в Claude в Cursor напишите <span class="k">/chrome</span> и включите подключение к Chrome.</li>
+    <li>На claude.ai: <b>Настройки → Connectors (Коннекторы) → Google Drive → Connect</b>, войдите своим Google-аккаунтом.</li>
+  </ul>
+  <ul data-l="kk">
+    <li>Chrome-ға <b>Claude</b> кеңейтуін орнатыңыз (Chrome Web Store → Anthropic шығарған «Claude») және сол аккаунтпен кіріңіз. Сосын Cursor ішіндегі Claude-қа <span class="k">/chrome</span> деп жазып, Chrome-ға қосылуды іске қосыңыз.</li>
+    <li>claude.ai сайтында: <b>Баптаулар → Connectors (Коннекторлар) → Google Drive → Connect</b>, өз Google аккаунтыңызбен кіріңіз.</li>
+  </ul>
+  <label class="check"><input type="checkbox"><span data-l="ru">Claude отвечает в Cursor</span><span data-l="kk">Claude Cursor ішінде жауап береді</span></label>
+</section>
+
+<section class="step" id="s2">
+  <div class="shead"><span class="num">2</span>
+    <h2><span data-l="ru">Своя папка и правила агента (CLAUDE.md)</span><span data-l="kk">Өз қалтаңыз және агент ережелері (CLAUDE.md)</span></h2>
+    <span class="time">10 мин</span></div>
+  <div data-l="ru">
+    <p><b>CLAUDE.md</b> — это «памятка для ассистента». Агент читает её каждый раз: кто вы, какой предмет, какие классы, на каком языке писать, что нельзя делать без вашего «да». Один раз написали — больше не объясняете.</p>
+  </div>
+  <div data-l="kk">
+    <p><b>CLAUDE.md</b> — «көмекшіге арналған жадынама». Агент оны әр жолы оқиды: сіз кімсіз, қай пән, қай сыныптар, қай тілде жазу керек, сіздің «иә» деген рұқсатыңызсыз не істеуге болмайды. Бір рет жазасыз — қайта түсіндірудің қажеті жоқ.</p>
+  </div>
+  <div class="tree">Мой агент/
+├── CLAUDE.md        ← правила / ережелер
+├── resources/       ← учебники PDF / оқулықтар
+│   └── INDEX.md     ← оглавление / мазмұны
+├── sites.md         ← любимые сайты / сүйікті сайттар
+├── lessons/         ← слайды, листы, ҚМЖ / сабақтар
+├── tests/           ← СОР, СОЧ, контрольные / БЖБ, ТЖБ
+└── grading/         ← сканы и проверка / тексеру</div>
+  <div class="prompt"><span class="tag">Prompt</span><span class="txt" data-l="ru">Создай в этой папке структуру: resources/, lessons/, tests/, grading/ и файл sites.md. Потом задай мне по одному 6 вопросов: мой предмет, классы, язык обучения, учебники, как я люблю оформлять материалы, что тебе нельзя делать без моего разрешения. По моим ответам напиши файл CLAUDE.md — правила для тебя. Добавь туда правила: не удалять и не перезаписывать мои файлы без спроса; ничего не публиковать и не отправлять без моего «да»; не писать имена учеников в материалы; не просить у меня пароли.</span><span class="txt" data-l="kk">Осы қалтада құрылым жаса: resources/, lessons/, tests/, grading/ және sites.md файлы. Сосын маған бір-бірден 6 сұрақ қой: пәнім, сыныптарым, оқыту тілі, оқулықтарым, материалдарды қалай безендіргенді ұнатамын, менің рұқсатымсыз саған не істеуге болмайды. Жауаптарым бойынша CLAUDE.md файлын жаз — өзіңе арналған ережелер. Оған мына ережелерді қос: менің файлдарымды сұрамай жойма және қайта жазба; менің «иә» деген сөзімсіз ештеңе жариялама және жіберме; материалдарға оқушылардың аты-жөнін жазба; менен құпиясөз сұрама.</span><button class="copy"></button></div>
+  <label class="check"><input type="checkbox"><span data-l="ru">CLAUDE.md готов</span><span data-l="kk">CLAUDE.md дайын</span></label>
+</section>
+
+<section class="step" id="s3">
+  <div class="shead"><span class="num">3</span>
+    <h2><span data-l="ru">Ваши учебники и любимые сайты</span><span data-l="kk">Оқулықтарыңыз бен сүйікті сайттарыңыз</span></h2>
+    <span class="time">15 мин</span></div>
+  <div data-l="ru">
+    <p>Агент должен работать <b>по вашим книгам</b>, а не «из головы». Чтобы он не читал весь учебник каждый раз (это долго и дорого), он один раз делает <b>оглавление с номерами страниц</b> — <span class="k">INDEX.md</span> — и потом открывает только нужные страницы.</p>
+    <ol><li>Перетащите 1–2 учебника (PDF) в папку <span class="k">resources</span>.</li><li>Попросите агента сделать оглавление (prompt 1).</li><li>Запишите любимые сайты (prompt 2).</li></ol>
+  </div>
+  <div data-l="kk">
+    <p>Агент «ойынан» емес, <b>сіздің кітаптарыңыз бойынша</b> жұмыс істеуі керек. Әр жолы бүкіл оқулықты оқымау үшін (бұл ұзақ әрі қымбат), ол бір рет <b>бет нөмірлері бар мазмұн</b> жасайды — <span class="k">INDEX.md</span> — содан кейін тек керекті беттерді ашады.</p>
+    <ol><li>1–2 оқулықты (PDF) <span class="k">resources</span> қалтасына сүйреп салыңыз.</li><li>Агенттен мазмұн жасауды сұраңыз (1-prompt).</li><li>Сүйікті сайттарыңызды жазыңыз (2-prompt).</li></ol>
+  </div>
+  <div class="prompt"><span class="tag">Prompt 1</span><span class="txt" data-l="ru">В папке resources лежат мои учебники. Для каждого составь resources/INDEX.md: название книги, главы и параграфы с номерами страниц PDF. Читай только оглавление, а не всю книгу. Потом добавь в CLAUDE.md правило: перед подготовкой любого материала открыть INDEX.md, найти тему и читать только нужные страницы. Писать своими словами, не копировать текст и задачи из книги дословно.</span><span class="txt" data-l="kk">resources қалтасында менің оқулықтарым жатыр. Әрқайсысы үшін resources/INDEX.md жаса: кітап атауы, тараулар мен параграфтар және PDF бет нөмірлері. Бүкіл кітапты емес, тек мазмұнын оқы. Сосын CLAUDE.md-ге ереже қос: кез келген материалды дайындамас бұрын INDEX.md-ні ашып, тақырыпты тауып, тек керекті беттерді оқу. Өз сөзіңмен жаз, кітаптағы мәтін мен есептерді сөзбе-сөз көшірме.</span><button class="copy"></button></div>
+  <div class="prompt"><span class="tag">Prompt 2</span><span class="txt" data-l="ru">Вот мои любимые сайты для уроков: [вставьте ссылки]. Запиши их в sites.md: ссылка и для чего я её использую. Добавь в CLAUDE.md правило: когда готовишь материал по моему предмету, сначала смотри эти сайты и мои учебники; если берёшь что-то с сайта, пиши ссылку-источник.</span><span class="txt" data-l="kk">Міне, сабаққа арналған сүйікті сайттарым: [сілтемелерді қойыңыз]. Оларды sites.md-ге жаз: сілтеме және оны не үшін қолданамын. CLAUDE.md-ге ереже қос: менің пәнім бойынша материал дайындағанда алдымен осы сайттар мен оқулықтарымды қара; сайттан бірдеңе алсаң, дереккөз сілтемесін жаз.</span><button class="copy"></button></div>
+  <div class="ok-box" data-l="ru">Проверка: спросите «На каких страницах моего учебника тема [ваша тема]?» — агент должен ответить по INDEX.md.</div>
+  <div class="ok-box" data-l="kk">Тексеру: «Оқулығымда [тақырыбыңыз] қай беттерде?» деп сұраңыз — агент INDEX.md бойынша жауап беруі керек.</div>
+  <label class="check"><input type="checkbox"><span data-l="ru">Оглавление и сайты готовы</span><span data-l="kk">Мазмұн мен сайттар дайын</span></label>
+</section>
+
+<section class="step" id="s4">
+  <div class="shead"><span class="num">4</span>
+    <h2><span data-l="ru">Слайды к уроку</span><span data-l="kk">Сабаққа слайдтар</span></h2>
+    <span class="time">30 мин</span></div>
+  <div data-l="ru"><p>Агент находит тему в вашем учебнике, строит урок по шагам и делает презентацию. Если для этого ему нужно что-то установить, он спросит — отвечайте «да», это безопасные инструменты для создания файлов.</p></div>
+  <div data-l="kk"><p>Агент оқулығыңыздан тақырыпты тауып, сабақты қадамдап құрады да, презентация жасайды. Ол үшін бірдеңе орнату керек болса, сұрайды — «иә» деп жауап беріңіз, бұл файл жасауға арналған қауіпсіз құралдар.</p></div>
+  <div class="prompt"><span class="tag">Prompt</span><span class="txt" data-l="ru">Сделай слайды к уроку: предмет [ ], класс [ ], тема [ ], урок 40 минут. Найди тему в моём учебнике через INDEX.md. 10–12 слайдов: цели урока, вопрос-затравка, теория маленькими шагами, 1–2 разобранных примера по шагам, 2 вопроса классу (ответ на следующем слайде), итог. Крупный шрифт, мало текста на слайде. Сохрани в lessons/[дата]_[тема]/ в формате PowerPoint (.pptx). Сначала покажи мне план слайдов и жди моего «да».</span><span class="txt" data-l="kk">Сабаққа слайд жаса: пән [ ], сынып [ ], тақырып [ ], сабақ 40 минут. Тақырыпты INDEX.md арқылы оқулығымнан тап. 10–12 слайд: сабақ мақсаттары, қызықтыратын сұрақ, теория шағын қадамдармен, қадамдап шығарылған 1–2 мысал, сыныпқа 2 сұрақ (жауабы келесі слайдта), қорытынды. Ірі қаріп, слайдта мәтін аз. lessons/[күні]_[тақырып]/ қалтасына PowerPoint (.pptx) форматында сақта. Алдымен слайдтар жоспарын көрсетіп, менің «иә» деген сөзімді күт.</span><button class="copy"></button></div>
+  <div class="note" data-l="ru"><b>Совет:</b> не понравилось — не начинайте заново, а скажите, что поменять: «слайд 4 короче», «добавь пример из жизни», «шрифт крупнее».</div>
+  <div class="note" data-l="kk"><b>Кеңес:</b> ұнамаса — басынан бастамай, нені өзгерту керегін айтыңыз: «4-слайдты қысқарт», «өмірден мысал қос», «қарпін ірілет».</div>
+  <label class="check"><input type="checkbox"><span data-l="ru">Слайды готовы</span><span data-l="kk">Слайдтар дайын</span></label>
+</section>
+
+<section class="step" id="s5">
+  <div class="shead"><span class="num">5</span>
+    <h2><span data-l="ru">Рабочий лист ученика</span><span data-l="kk">Оқушының жұмыс парағы</span></h2>
+    <span class="time">25 мин</span></div>
+  <div class="prompt"><span class="tag">Prompt</span><span class="txt" data-l="ru">К этому же уроку сделай рабочий лист ученика на 2 страницы A4 для печати: шапка (класс, тема, «Имя: ____»), короткая теория (полстраницы), задания по ходу урока — задача из слайдов и 2–3 похожие, от простой к сложной, задания трёх уровней (A — базовый, B — средний, C — высокий), место для ответов. Ответы — отдельным файлом для меня. Сохрани оба файла в ту же папку урока в Word (.docx) и PDF.</span><span class="txt" data-l="kk">Осы сабаққа басып шығаруға арналған 2 беттік (A4) оқушының жұмыс парағын жаса: тақырыпша (сынып, тақырып, «Аты-жөні: ____»), қысқа теория (жарты бет), сабақ барысындағы тапсырмалар — слайдтағы есеп және соған ұқсас 2–3 есеп, жеңілден қиынға қарай, үш деңгейлі тапсырмалар (A — базалық, B — орта, C — жоғары), жауап жазатын орын. Жауаптар — маған арналған бөлек файл. Екі файлды да сол сабақ қалтасына Word (.docx) және PDF түрінде сақта.</span><button class="copy"></button></div>
+  <h3><span data-l="ru">Сохраняем как скилл</span><span data-l="kk">Скилл ретінде сақтаймыз</span></h3>
+  <div data-l="ru"><p><b>Скилл</b> — это сохранённый рецепт. В следующий раз вы пишете «сделай рабочий лист по теме…», и агент сам делает всё как сегодня.</p></div>
+  <div data-l="kk"><p><b>Скилл</b> — сақталған рецепт. Келесі жолы «… тақырыбына жұмыс парағын жаса» деп жазасыз, агент бәрін бүгінгідей өзі жасайды.</p></div>
+  <div class="prompt"><span class="tag">Prompt</span><span class="txt" data-l="ru">Сохрани то, как мы сегодня делали слайды и рабочий лист, как два скилла в .claude/skills/ (slides и worksheet): шаги, формат, что спросить у меня в начале, как проверить перед сдачей. Учти все мои правки за сегодня.</span><span class="txt" data-l="kk">Бүгін слайд пен жұмыс парағын қалай жасағанымызды .claude/skills/ ішіне екі скилл етіп сақта (slides және worksheet): қадамдар, формат, басында менен не сұрау керек, тапсырмас бұрын қалай тексеру керек. Бүгінгі барлық түзетулерімді ескер.</span><button class="copy"></button></div>
+  <div class="ok-box" data-l="ru"><b>Задание на завтра:</b> принесите 2–3 скана или фото работ учеников <b>без имён</b> (закройте фамилии) и критерии оценивания вашего СОР.</div>
+  <div class="ok-box" data-l="kk"><b>Ертеңге тапсырма:</b> оқушылар жұмыстарының 2–3 сканын немесе суретін <b>аты-жөнінсіз</b> (тегін жабыңыз) және БЖБ бағалау критерийлерін алып келіңіз.</div>
+  <label class="check"><input type="checkbox"><span data-l="ru">Лист готов, скиллы сохранены</span><span data-l="kk">Парақ дайын, скиллдер сақталды</span></label>
+</section>
+
+<!-- Day 2 is published on Tuesday 15.12 -->
+<div class="day"><span data-l="ru">День 2 · вторник 15.12</span><span data-l="kk">2-күн · сейсенбі 15.12</span></div>
+<div class="ok-box locked" data-l="ru"><b>🔒 Вторая часть откроется во вторник, 15.12, к 14:30.</b> СОР и СОЧ, ҚМЖ → Google Диск → BilimClass, оценки и ДЗ в BilimClass, проверка работ учеников. Не забудьте задание на завтра (шаг 5).</div>
+<div class="ok-box locked" data-l="kk"><b>🔒 Екінші бөлім сейсенбіде, 15.12, сағат 14:30-ға дейін ашылады.</b> БЖБ мен ТЖБ, ҚМЖ → Google Диск → BilimClass, BilimClass-та баға мен ҮТ, оқушылар жұмысын тексеру. Ертеңгі тапсырманы ұмытпаңыз (5-қадам).</div>
+
+<section class="step" id="rules">
+  <div class="shead"><span class="num">!</span><h2><span data-l="ru">Правила безопасности</span><span data-l="kk">Қауіпсіздік ережелері</span></h2></div>
+  <ul data-l="ru">
+    <li><b>Пароли</b> не пишите в чат. В BilimClass и Google входите сами.</li>
+    <li><b>Имена учеников</b> не попадают в материалы для учеников и в интернет. Сканы — с закрытыми именами.</li>
+    <li><b>Проверяйте</b> ответы, факты и оценки. Агент — помощник, решение за вами.</li>
+    <li><b>Публикация и отправка</b> — только после вашего «да». Это записано в CLAUDE.md.</li>
+    <li><b>Учебники</b> — для работы агента. Не выкладывайте их в интернет, а агент пишет своими словами.</li>
+    <li><b>Лимиты подписки:</b> большие PDF читайте по страницам через INDEX.md, а не целиком.</li>
+  </ul>
+  <ul data-l="kk">
+    <li><b>Құпиясөздерді</b> чатқа жазбаңыз. BilimClass пен Google-ға өзіңіз кіресіз.</li>
+    <li><b>Оқушылардың аты-жөні</b> оқушыларға арналған материалдарға және интернетке шықпайды. Скандардағы аты-жөнді жабыңыз.</li>
+    <li>Жауаптарды, деректерді және бағаларды <b>тексеріңіз</b>. Агент — көмекші, шешім сізде.</li>
+    <li><b>Жариялау және жіберу</b> — тек сіздің «иә» дегеніңізден кейін. Бұл CLAUDE.md-де жазылған.</li>
+    <li><b>Оқулықтар</b> агенттің жұмысы үшін. Оларды интернетке салмаңыз, ал агент өз сөзімен жазады.</li>
+    <li><b>Жазылым лимиттері:</b> үлкен PDF-ті толық емес, INDEX.md арқылы бет-бетімен оқыңыз.</li>
+  </ul>
+</section>
+
+<section class="step" id="help">
+  <div class="shead"><span class="num">?</span><h2><span data-l="ru">Если что-то не работает</span><span data-l="kk">Бірдеңе істемесе</span></h2></div>
+  <table data-l="ru">
+    <tr><th>Что случилось</th><th>Что делать</th></tr>
+    <tr><td>Нет значка Claude в Cursor</td><td>Extensions → проверьте, что Claude Code установлен и включён. Перезапустите Cursor.</td></tr>
+    <tr><td>Claude не видит мои файлы</td><td>File → Open Folder → откройте именно папку «Мой агент».</td></tr>
+    <tr><td>Просит разрешение на действие</td><td>Прочитайте, что он хочет сделать. Создать файл в вашей папке — можно. Удалить или отправить — подумайте.</td></tr>
+    <tr><td>Не открывает BilimClass / Google Диск</td><td>Проверьте расширение Claude в Chrome и коннектор Google Drive на claude.ai. Войдите в BilimClass сами.</td></tr>
+    <tr><td>«Лимит исчерпан»</td><td>Подождите (лимит обновляется через несколько часов). Просите короче, работайте по страницам книги.</td></tr>
+    <tr><td>Результат плохой</td><td>Не начинайте заново: скажите точно, что исправить. Удачный вариант сохраните как скилл.</td></tr>
+  </table>
+  <table data-l="kk">
+    <tr><th>Не болды</th><th>Не істеу керек</th></tr>
+    <tr><td>Cursor-да Claude белгісі жоқ</td><td>Extensions → Claude Code орнатылғанын және қосылғанын тексеріңіз. Cursor-ды қайта іске қосыңыз.</td></tr>
+    <tr><td>Claude файлдарымды көрмейді</td><td>File → Open Folder → дәл «Менің агентім» қалтасын ашыңыз.</td></tr>
+    <tr><td>Әрекетке рұқсат сұрайды</td><td>Не істегісі келетінін оқыңыз. Қалтаңызда файл жасау — болады. Жою немесе жіберу — ойланыңыз.</td></tr>
+    <tr><td>BilimClass / Google Диск ашылмайды</td><td>Chrome-дағы Claude кеңейтуін және claude.ai-дағы Google Drive коннекторын тексеріңіз. BilimClass-қа өзіңіз кіріңіз.</td></tr>
+    <tr><td>«Лимит таусылды»</td><td>Күтіңіз (лимит бірнеше сағаттан кейін жаңарады). Қысқарақ сұраңыз, кітапты бет-бетімен пайдаланыңыз.</td></tr>
+    <tr><td>Нәтиже нашар</td><td>Басынан бастамаңыз: нені түзету керегін нақты айтыңыз. Сәтті нұсқаны скилл етіп сақтаңыз.</td></tr>
+  </table>
+</section>
+
+</main>
+<footer><span data-l="ru">Қош бол, Рутина! · курс для учителей школы Zaman · отметки «готово» хранятся только в вашем браузере</span><span data-l="kk">Қош бол, Рутина! · Zaman мектебі мұғалімдеріне арналған курс · «дайын» белгілері тек сіздің браузеріңізде сақталады</span></footer>
+
+<script>
+(function () {
+  var KEY = 'koshbol-', body = document.body;
+  var T = { ru: { copy: 'Копировать', ok: 'Скопировано ✓' }, kk: { copy: 'Көшіру', ok: 'Көшірілді ✓' } };
+  function setLang(l) {
+    body.className = l; document.documentElement.lang = l === 'kk' ? 'kk' : 'ru';
+    try { localStorage.setItem(KEY + 'lang', l); } catch (e) {}
+    document.querySelectorAll('.langs button').forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+    document.querySelectorAll('.copy').forEach(function (b) { b.textContent = T[l].copy; b.classList.remove('ok'); });
+    buildToc();
+  }
+  function lang() { return body.className === 'kk' ? 'kk' : 'ru'; }
+  function buildToc() {
+    var toc = document.getElementById('toc'); toc.innerHTML = '';
+    document.querySelectorAll('section.step').forEach(function (s) {
+      var n = s.querySelector('.num').textContent, h = s.querySelector('h2 [data-l="' + lang() + '"]');
+      var a = document.createElement('a'); a.href = '#' + s.id; a.textContent = n + ' · ' + (h ? h.textContent : ''); toc.appendChild(a);
+    });
+  }
+  document.querySelectorAll('.langs button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.set); }; });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.onclick = function () {
+      var t = b.parentNode.querySelector('.txt[data-l="' + lang() + '"]').textContent;
+      function done() { b.textContent = T[lang()].ok; b.classList.add('ok'); setTimeout(function () { b.textContent = T[lang()].copy; b.classList.remove('ok'); }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, fallback); } else { fallback(); }
+      function fallback() { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+    };
+  });
+  var boxes = document.querySelectorAll('label.check input');
+  function upd() {
+    var n = 0; boxes.forEach(function (c) { if (c.checked) n++; c.closest('section').classList.toggle('done', c.checked); });
+    document.getElementById('pcount').textContent = n; document.getElementById('ptotal').textContent = boxes.length;
+    document.getElementById('pbar').style.width = (100 * n / boxes.length) + '%';
+  }
+  boxes.forEach(function (c) {
+    var id = KEY + c.closest('section').id;
+    try { c.checked = localStorage.getItem(id) === '1'; } catch (e) {}
+    c.onchange = function () { try { localStorage.setItem(id, c.checked ? '1' : '0'); } catch (e) {} upd(); };
+  });
+  var saved = 'ru'; try { saved = localStorage.getItem(KEY + 'lang') || 'ru'; } catch (e) {}
+  setLang(saved); upd();
+})();
+</script>
+</body>
+</html>

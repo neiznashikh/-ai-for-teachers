@@ -483,6 +483,7 @@
       a.solves ? el('ul', { class: 'announce-points' }, a.solves.map((it) => el('li', {}, it))) : null,
       a.result ? el('h3', { class: 'announce-h' }, a.resultTitle) : null,
       a.result ? el('ul', { class: 'announce-points' }, a.result.map((it) => el('li', {}, it))) : null,
+      a.materialsUrl ? el('a', { class: 'btn btn-primary announce-cta', href: a.materialsUrl }, a.materials) : null,
       a.ctaUrl ? el('a', { class: 'btn btn-primary announce-cta', href: a.ctaUrl, target: '_blank', rel: 'noopener' }, a.cta) : null);
     announceEl = el('div', { class: 'announce', onclick: (e) => { if (e.target === announceEl) closeAnnounce(); } }, box);
     document.body.append(announceEl);
